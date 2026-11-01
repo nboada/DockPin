@@ -428,6 +428,11 @@ final class DockPin: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// made just after a wake often does not take, so a miss is tried again a
     /// little later and a little further along the edge.
     private func push() {
+        // Warping the cursor mid-drag would carry the dragged item with it.
+        if NSEvent.pressedMouseButtons != 0 {
+            schedulePush(after: 1.0)
+            return
+        }
         let b = CGDisplayBounds(CGMainDisplayID())
         // The push only works on a stretch of edge with no display below it.
         let positions = DockMovePlan.pushPositions(main: b, others: allBounds)
@@ -491,15 +496,19 @@ final class DockPin: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 return
             }
             dpLog("after move: Dock still on display \(place), trying again in \(delay)s")
-            let work = DispatchWorkItem { [weak self] in
-                guard let self = self else { return }
-                self.pendingRetry = nil
-                guard !self.paused else { return }
-                self.push()
-            }
-            pendingRetry = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+            schedulePush(after: delay)
         }
+    }
+
+    private func schedulePush(after delay: TimeInterval) {
+        let work = DispatchWorkItem { [weak self] in
+            guard let self = self else { return }
+            self.pendingRetry = nil
+            guard !self.paused else { return }
+            self.push()
+        }
+        pendingRetry = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
     }
 
     // MARK: Menu
@@ -514,6 +523,8 @@ final class DockPin: NSObject, NSApplicationDelegate, NSMenuDelegate {
             button.title = "DP"
         }
         button.appearsDisabled = paused || tap == nil
+        button.toolTip = statusLine()
+        button.setAccessibilityLabel("DockPin: \(statusLine())")
     }
 
     private func statusLine() -> String {

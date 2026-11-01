@@ -60,8 +60,10 @@ Now**, **Pause**, **Launch at Login** and **About**.
 
 ## Troubleshooting
 
-- **The icon stays dimmed.** Accessibility permission is missing. Open the
-  menu and choose *Open Accessibility Settings…*, then turn DockPin on. If it is
+- **The icon stays dimmed.** Hover over it to see why. If it says *Waiting for
+  Accessibility permission*, open the menu and choose *Open Accessibility
+  Settings…*, then turn DockPin on. (A dimmed icon also means DockPin is
+  paused.) If it is
   already on, remove it with the minus button, add it again, and relaunch.
 - **The Dock does not move back.** Automatic moves only work if part of the
   main display's bottom edge has no other display below it.
