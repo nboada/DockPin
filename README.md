@@ -52,7 +52,9 @@ DockPin is signed with a Developer ID and notarized by Apple.
 - On launch, after waking from sleep and whenever displays change, DockPin
   checks where the Dock is. If it is on the wrong display, DockPin briefly
   pushes the cursor against the bottom of the main display, which brings the
-  Dock back, then returns the cursor to where it was.
+  Dock back, then returns the cursor to where it was. It waits for the mouse
+  to be still first and gives way if you move it mid-push. If a few tries do
+  not take, it checks again later: after a minute at first, then less often.
 - DockPin does nothing while the Dock is positioned on the left or right.
 
 The menu bar icon shows the current status and has **Move Dock to Main Display
@@ -79,7 +81,7 @@ cd DockPin
 ./build.sh install     # build, copy to /Applications and launch
 ```
 
-`./build.sh` alone builds into `build/`. Local builds are signed with your
+`./build.sh` alone builds into `build/`. `DockPin --self-test` runs the built-in checks and exits. Local builds are signed with your
 Apple Development certificate when one is installed, so the Accessibility
 grant survives rebuilds. Otherwise they are ad hoc signed, and after each
 rebuild you need to remove and re-add DockPin in the Accessibility list.
