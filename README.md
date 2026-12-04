@@ -31,7 +31,8 @@ Dock back if it ever ends up on the wrong screen.
    [latest release](https://github.com/nboada/DockPin/releases/latest).
 2. Open it and drag **DockPin** into **Applications**.
 3. Launch DockPin. macOS asks for **Accessibility** permission: open
-   System Settings > Privacy & Security > Accessibility and turn DockPin on.
+   System Settings > Privacy & Security > Accessibility (called Device Control
+   and Data Access on newer macOS) and turn DockPin on.
    DockPin needs this to watch and guide the cursor.
 4. The menu bar icon goes from dimmed to solid once DockPin is active.
    Tick **Launch at Login** in its menu so it is always running.
